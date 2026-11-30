@@ -93,7 +93,7 @@
       var manage = document.createElement('button');
       manage.type = 'button';
       manage.textContent = 'Privacy choices';
-      manage.style.cssText = 'position:fixed;right:12px;bottom:12px;z-index:2147482999;border:1px solid #4b7773;border-radius:999px;padding:8px 12px;background:#102a2a;color:#fff;font:12px system-ui,sans-serif;cursor:pointer';
+      manage.style.cssText = 'position:fixed;right:12px;bottom:12px;z-index:2147482999;min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;border:1px solid #4b7773;border-radius:999px;padding:8px 12px;background:#102a2a;color:#fff;font:12px system-ui,sans-serif;cursor:pointer';
       manage.addEventListener('click', function () { renderPrompt(); });
       root.appendChild(manage);
       document.body.appendChild(root);
@@ -113,7 +113,7 @@
     if (!document.getElementById('dd-consent-mobile-compact-style')) {
       var compactStyle = document.createElement('style');
       compactStyle.id = 'dd-consent-mobile-compact-style';
-      compactStyle.textContent = '@media(max-width:640px){[data-dd-consent-prompt="true"]{left:10px!important;right:10px!important;bottom:10px!important;max-width:none!important;padding:10px 12px!important;font-size:12px!important;line-height:1.35!important}[data-dd-consent-prompt="true"]>p{margin:0 0 8px!important;font-size:12px!important;line-height:1.35!important}[data-dd-consent-prompt="true"]>div{display:flex!important;gap:8px!important;flex-wrap:nowrap!important}[data-dd-consent-prompt="true"]>div>button{flex:1 1 0;min-width:0;min-height:36px;padding:7px 6px!important;font-size:11px!important;line-height:1.25!important;white-space:normal}}';
+      compactStyle.textContent = '@media(max-width:640px){[data-dd-consent-prompt="true"]{left:10px!important;right:10px!important;bottom:10px!important;max-width:none!important;padding:10px 12px!important;font-size:12px!important;line-height:1.35!important}[data-dd-consent-prompt="true"]>p{margin:0 0 8px!important;font-size:12px!important;line-height:1.35!important}[data-dd-consent-prompt="true"]>div{display:flex!important;gap:8px!important;flex-wrap:nowrap!important}[data-dd-consent-prompt="true"]>div>button{flex:1 1 0;min-width:0;min-height:44px;box-sizing:border-box;padding:7px 6px!important;font-size:11px!important;line-height:1.25!important;white-space:normal}}';
       document.head.appendChild(compactStyle);
     }
     if (!root.isConnected) document.body.appendChild(root);
