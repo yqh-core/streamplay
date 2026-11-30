@@ -31,7 +31,7 @@ for (const [label, pattern] of [
   ['mobile consent prompt compacts at 640px', /max-width:640px/],
   ['mobile consent choices remain side by side', /flex-wrap:nowrap/],
   ['mobile consent controls retain a 44px minimum target height', /min-height:44px/],
-  ['Privacy choices reopen control retains a 44px target', /textContent = 'Privacy choices';[\\s\\S]{0,300}min-height:44px/],
+  ['Privacy choices reopen control retains a 44px target', /textContent = 'Privacy choices';[\s\S]{0,300}min-height:44px/],
 ]) if (!pattern.test(consentScript)) failures.push('analytics-consent.js: ' + label);
 
 for (const file of htmlFiles) {
