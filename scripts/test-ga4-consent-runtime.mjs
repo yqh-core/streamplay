@@ -49,7 +49,12 @@ function boot(initialConsent = null, noindex = false) {
   const body = new Element('body');
   body.appendChild = function (child) { this.children.push(child); markConnected(child); return child; };
   const head = new Element('head');
-  head.appendChild = function (child) { if (child.tagName === 'SCRIPT') scripts.push(child); child.isConnected = true; return child; };
+  head.appendChild = function (child) {
+    this.children.push(child);
+    if (child.tagName === 'SCRIPT') scripts.push(child);
+    child.isConnected = true;
+    return child;
+  };
   const noindexMeta = noindex ? { getAttribute: () => 'noindex, nofollow' } : null;
   documentRef = {
     readyState: 'complete',
@@ -104,7 +109,13 @@ function boot(initialConsent = null, noindex = false) {
   assert.equal(test.scripts.length, 0, 'no GA script before consent');
   assert.ok(test.button('Accept Google Analytics'));
   assert.ok(test.button('Reject Google Analytics'));
+  const compactStyle = test.document.head.children.find(element => element.id === 'dd-consent-mobile-compact-style');
+  assert.ok(compactStyle, 'mobile consent sizing rule is installed');
+  assert.match(compactStyle.textContent, /min-height:44px/, 'mobile Accept/Reject targets are at least 44px');
   test.button('Accept Google Analytics').click();
+  const reopen = test.button('Privacy choices');
+  assert.ok(reopen, 'saved consent exposes a Privacy choices reopen control');
+  assert.match(reopen.style.cssText, /min-height:44px/, 'Privacy choices reopen target is at least 44px');
   assert.equal(test.storage.get('streamplay.ga4-consent.v1'), 'accepted');
   assert.equal(test.scripts.length, 1);
   assert.equal(test.scripts[0].src, 'https://www.googletagmanager.com/gtag/js?id=' + ID);
