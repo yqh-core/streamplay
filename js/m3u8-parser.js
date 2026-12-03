@@ -34,7 +34,9 @@
               info.isMaster = true;
               pendingVariant = parseAttrs(line.slice(18));
           } else if (line.indexOf('#EXT-X-MEDIA:') === 0) {
-              info.media.push(parseAttrs(line.slice(13)));
+              var mediaAttrs = parseAttrs(line.slice(13));
+              if (mediaAttrs.URI) mediaAttrs.URI = resolveUrl(mediaAttrs.URI, baseUrl);
+              info.media.push(mediaAttrs);
           } else if (line.indexOf('#EXT-X-VERSION:') === 0) {
               info.version = line.slice(15);
           } else if (line.indexOf('#EXT-X-TARGETDURATION:') === 0) {

@@ -18,10 +18,27 @@ const master = parseManifest([
 assert.equal(master.isMaster, true);
 assert.equal(master.version, '7');
 assert.equal(master.media.length, 1);
+assert.equal(master.media[0].URI, 'https://cdn.example.test/audio/en.m3u8');
 assert.equal(master.variants.length, 1);
 assert.equal(master.variants[0].BANDWIDTH, '1280000');
 assert.equal(master.variants[0].CODECS, 'avc1.640028,mp4a.40.2', 'quoted comma-bearing CODECS attribute must remain intact');
 assert.equal(master.variants[0].uri, 'https://cdn.example.test/video/720p.m3u8');
+
+const renditions = parseManifest([
+  '#EXTM3U',
+  '#EXT-X-MEDIA:TYPE=AUDIO,GROUP-ID="audio",NAME="English",URI="audio/en.m3u8"',
+  '#EXT-X-MEDIA:TYPE=SUBTITLES,GROUP-ID="subs",NAME="English",URI="../subs/en.m3u8"',
+  '#EXT-X-MEDIA:TYPE=SUBTITLES,GROUP-ID="subs",NAME="French",URI="/captions/fr.m3u8"',
+  '#EXT-X-MEDIA:TYPE=AUDIO,GROUP-ID="external",NAME="External",URI="https://media.example.test/audio/fr.m3u8"',
+  '#EXT-X-MEDIA:TYPE=CLOSED-CAPTIONS,GROUP-ID="cc",NAME="Embedded"',
+  '#EXT-X-STREAM-INF:BANDWIDTH=1280000,AUDIO="audio",SUBTITLES="subs"',
+  'video/720p.m3u8'
+].join('\n'), 'https://cdn.example.test/live/master.m3u8');
+assert.equal(renditions.media[0].URI, 'https://cdn.example.test/live/audio/en.m3u8');
+assert.equal(renditions.media[1].URI, 'https://cdn.example.test/subs/en.m3u8');
+assert.equal(renditions.media[2].URI, 'https://cdn.example.test/captions/fr.m3u8');
+assert.equal(renditions.media[3].URI, 'https://media.example.test/audio/fr.m3u8');
+assert.equal(renditions.media[4].URI, undefined);
 
 const vod = parseManifest([
   '#EXTM3U',
@@ -65,4 +82,4 @@ const clear = parseManifest('#EXTM3U\n#EXT-X-KEY:METHOD=NONE', 'https://example.
 assert.equal(clear.encrypted, false);
 assert.equal(clear.keyMethod, '');
 
-console.log('PASS: production M3U8 parser — master/media, offsets, CRLF, VOD/LIVE/EVENT, empty/missing/invalid input, encryption marker');
+console.log('PASS: production M3U8 parser — master/media, relative rendition URIs, variants, offsets, CRLF, VOD/LIVE/EVENT, empty/missing/invalid input, encryption marker');
